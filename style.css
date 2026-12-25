@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f2f7f2;
+    color: #26382c;
+}
+
+header {
+    background: #26834c;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+header h1 {
+    font-size: 19px;
+}
+
+button {
+    background: #26834c;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    margin-top: 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #176b39;
+}
+
+button:disabled {
+    background: #aab8ae;
+    cursor: not-allowed;
+}
+
+header button {
+    background: white;
+    color: #267a46;
+}
+
+main {
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.welcome h2 {
+    color: #267a46;
+    font-size: 27px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.card h2 {
+    color: #267a46;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 10px;
+    background: white;
+}
+
+button:not(header button) {
+    width: 100%;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+#liveStage {
+    position: relative;
+    height: 50vh;
+    background: black;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* 映像と枠を同じ方法で収め、位置を一致させる */
+#liveVideo,
+#liveCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.choice-title {
+    margin: 0 0 8px;
+    font-weight: bold;
+}
+
+.choices {
+    display: flex;
+    gap: 8px;
+}
+
+.choice {
+    flex: 1;
+    width: auto;
+    margin-top: 0;
+    padding: 12px 4px;
+    font-size: 14px;
+    background: white;
+    color: #267a46;
+    border: 2px solid #26834c;
+}
+
+.choice[aria-pressed="true"],
+.choice:hover {
+    background: #26834c;
+    color: white;
+}
+
+#liveStatus,
+#aiStatus {
+    color: #64766a;
+    font-size: 14px;
+}
+
+.result-box {
+    background: #eaf5ec;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.result-box h3 {
+    color: #267a46;
+}
+
+.confidence {
+    font-size: 13px;
+    color: #536c5a;
+}
+
+.detail-list {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+.notice {
+    background: #fff4df;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+#searchResult {
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+[hidden] {
+    display: none !important;
+}

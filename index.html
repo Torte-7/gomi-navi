@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIゴミ分別ナビ</title>
+    <meta name="claude:search" content="スマホのカメラをゴミに向けると、AIが物体を検出し、枠と日本語の分別区分・捨て方をリアルタイムで表示するアプリ。写真からの判定、ゴミの名前からの検索もできる。緑と白のカード型の画面。ごみ分別アプリ、リサイクル案内。">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TensorFlow.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+    <!-- 物体検出モデル -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>♻️ AIゴミ分別ナビ</h1>
+        <button id="regionButton">📍 地域設定</button>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>これは何ゴミ？</h2>
+            <p>カメラをゴミに向けると、AIが分別方法を案内します。</p>
+        </section>
+
+        <!-- リアルタイム判定 -->
+        <section class="card" id="liveCard">
+            <h2>🎥 リアルタイム判定</h2>
+
+            <div id="liveStage" hidden>
+                <video id="liveVideo" playsinline muted></video>
+                <canvas id="liveCanvas"></canvas>
+            </div>
+
+            <p id="liveStatus" role="status">AIモデルの読み込み中です...</p>
+
+            <div id="liveResult" aria-live="polite" hidden></div>
+
+            <button id="liveButton" disabled>カメラを開始する</button>
+        </section>
+
+        <!-- 撮影・画像選択 -->
+        <section class="card">
+            <h2>📷 写真で判定する</h2>
+
+            <input type="file" id="imageInput" accept="image/*" capture="environment">
+
+            <img id="preview" alt="選択したゴミの写真">
+
+            <button id="analyzeButton" disabled>
+                AIで分別判定する
+            </button>
+
+            <p id="aiStatus">AIモデルの読み込み中です...</p>
+        </section>
+
+        <!-- AI判定結果 -->
+        <section class="card" id="resultCard" hidden>
+            <h2>🤖 AI判定結果</h2>
+            <div id="result"></div>
+            <button id="detailButton" hidden>
+                分別方法の詳細を見る
+            </button>
+        </section>
+
+        <!-- 分別詳細 -->
+        <section class="card" id="detailCard" hidden>
+            <h2>📖 分別方法の詳細</h2>
+            <div id="detailContent"></div>
+            <button id="backButton">結果画面に戻る</button>
+        </section>
+
+        <!-- 手動検索 -->
+        <section class="card">
+            <h2>🔍 ゴミの名前から検索</h2>
+            <p>AIで判定できない場合はこちらを使ってください。</p>
+
+            <input id="searchInput" type="text" placeholder="例：ペットボトル">
+
+            <button id="searchButton">検索する</button>
+            <div id="searchResult"></div>
+        </section>
+
+        <!-- 地域設定 -->
+        <section class="card">
+            <h2>📍 地域設定</h2>
+            <label for="regionSelect">自治体を選択</label>
+            <select id="regionSelect">
+                <option value="default">地域未設定</option>
+                <option value="sapporo">北海道札幌市（公式ルール確認前）</option>
+            </select>
+            <p id="regionMessage">地域を選択してください。</p>
+        </section>
+    </main>
+
+    <footer>
+        AIゴミ分別ナビ
+    </footer>
+
+    <script defer src="script.js"></script>
+</body>
+
+</html>
